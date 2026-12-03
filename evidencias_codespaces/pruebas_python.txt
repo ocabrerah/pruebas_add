@@ -1,0 +1,19 @@
+test_cantidad_invalida (test_novatech.Pruebas.test_cantidad_invalida) ... ok
+test_clave_conflictiva (test_novatech.Pruebas.test_clave_conflictiva) ... ok
+test_detecta_alteracion (test_novatech.Pruebas.test_detecta_alteracion) ... ok
+test_firewall_bloquea_internet_db (test_novatech.Pruebas.test_firewall_bloquea_internet_db) ... ok
+test_firewall_bloquea_invitados (test_novatech.Pruebas.test_firewall_bloquea_invitados) ... ok
+test_firewall_permite_app (test_novatech.Pruebas.test_firewall_permite_app) ... ok
+test_fk (test_novatech.Pruebas.test_fk) ... ok
+test_idempotencia (test_novatech.Pruebas.test_idempotencia) ... ok
+test_no_stock_negativo (test_novatech.Pruebas.test_no_stock_negativo) ... ok
+test_outbox_consistente (test_novatech.Pruebas.test_outbox_consistente) ... ok
+test_redes_sin_solapamiento (test_novatech.Pruebas.test_redes_sin_solapamiento) ... ok
+test_reserva_atomica (test_novatech.Pruebas.test_reserva_atomica) ... ok
+test_respaldo_y_restauracion (test_novatech.Pruebas.test_respaldo_y_restauracion) ... ok
+test_slo (test_novatech.Pruebas.test_slo) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.024s
+
+OK

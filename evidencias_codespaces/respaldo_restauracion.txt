@@ -1,0 +1,7 @@
+test_respaldo_y_restauracion (test_novatech.Pruebas.test_respaldo_y_restauracion) ... ok
+test_detecta_alteracion (test_novatech.Pruebas.test_detecta_alteracion) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK

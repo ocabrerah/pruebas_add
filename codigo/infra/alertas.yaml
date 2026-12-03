@@ -1,0 +1,19 @@
+groups:
+  - name: novatech-slo
+    rules:
+      - record: novatech:error_ratio:5m
+        expr: sum(rate(http_requests_total{job="novatech-api",status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total{job="novatech-api"}[5m])), 0.001)
+      - record: novatech:error_ratio:1h
+        expr: sum(rate(http_requests_total{job="novatech-api",status=~"5.."}[1h])) / clamp_min(sum(rate(http_requests_total{job="novatech-api"}[1h])), 0.001)
+      - alert: ConsumoRapidoPresupuestoERP
+        expr: novatech:error_ratio:5m > 0.0144 and novatech:error_ratio:1h > 0.0144
+        for: 2m
+        labels: {severity: critical, service: erp}
+        annotations:
+          summary: 'Burn rate mayor a 14.4 para SLO 99.9%'
+          description: 'Revisar trazas, DB y despliegue; confirmar con prueba sintética.'
+      - alert: ApiSinMetricas
+        expr: absent(up{job="novatech-api"}) or up{job="novatech-api"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: 'API o telemetría no disponible'}

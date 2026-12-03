@@ -1,0 +1,2 @@
+BEGIN
+ERROR:  relation "sucursal" already exists

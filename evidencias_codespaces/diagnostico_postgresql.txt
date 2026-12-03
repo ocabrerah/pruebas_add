@@ -1,0 +1,19 @@
+ pid |   usename   | state  | wait_event_type | wait_event |   edad   | bloqueadores 
+-----+-------------+--------+-----------------+------------+----------+--------------
+ 219 | laboratorio | active |                 |            | 00:00:00 | {}
+(1 row)
+
+  relname   | n_live_tup | n_dead_tup |        last_autovacuum        |         last_analyze          
+------------+------------+------------+-------------------------------+-------------------------------
+ inventario |          1 |          1 |                               | 
+ sucursal   |         22 |          0 |                               | 
+ detalle    |          0 |          0 |                               | 
+ pedido     |     100000 |          0 | 2026-12-03 19:23:05.616088+00 | 2026-12-03 19:22:52.468998+00
+ outbox     |          0 |          0 |                               | 
+ producto   |          1 |          0 |                               | 
+(6 rows)
+
+ application_name | state | sync_state | write_lag | flush_lag | replay_lag 
+------------------+-------+------------+-----------+-----------+------------
+(0 rows)
+

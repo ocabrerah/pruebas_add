@@ -1,0 +1,41 @@
+# Plantilla: sustituir imagen por digest REAL del registro antes de desplegar.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: novatech-api, namespace: novatech}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: novatech-api}}
+  template:
+    metadata: {labels: {app: novatech-api}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector: {matchLabels: {app: novatech-api}}
+      containers:
+        - name: api
+          image: registry.example.com/novatech/api:REEMPLAZAR
+          ports: [{containerPort: 8443}]
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: '1', memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ['ALL']}
+          readinessProbe: {httpGet: {path: /ready, port: 8443, scheme: HTTPS}, initialDelaySeconds: 10}
+          livenessProbe: {httpGet: {path: /live, port: 8443, scheme: HTTPS}, initialDelaySeconds: 30}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: novatech-api, namespace: novatech}
+spec: {minAvailable: 2, selector: {matchLabels: {app: novatech-api}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: denegar-por-defecto, namespace: novatech}
+spec: {podSelector: {}, policyTypes: [Ingress, Egress]}
+# Añadir políticas explícitas de DNS, gateway->API y API->DB antes de activar.
